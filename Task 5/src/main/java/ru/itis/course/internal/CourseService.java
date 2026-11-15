@@ -1,0 +1,53 @@
+package ru.itis.course.internal;
+
+import org.springframework.stereotype.Service;
+import ru.itis.course.api.CourseApi;
+import ru.itis.course.api.CourseInfo;
+import ru.itis.course.api.CreateCourseInfo;
+import ru.itis.course.internal.domain.Course;
+import ru.itis.course.internal.domain.CourseRepository;
+
+import java.util.List;
+
+@Service
+public class CourseService implements CourseApi {
+
+    private final CourseRepository courseRepository;
+
+    public CourseService(CourseRepository courseRepository) {
+        this.courseRepository = courseRepository;
+    }
+
+    @Override
+    public CourseInfo createCourse(CreateCourseInfo course) {
+        if (course.getTitle() == null || course.getTitle().isBlank()) {
+            throw new IllegalArgumentException("Название курса не может быть пустым");
+        }
+
+        if (course.getPrice() == null || course.getPrice() < 0) {
+            throw new IllegalArgumentException("Цена курса должна быть неотрицательной");
+        }
+
+        Course newCourse = new Course(course.getTitle(), course.getDescription(), course.getPrice());
+        courseRepository.save(newCourse);
+
+        return toCourseInfo(newCourse);
+    }
+
+    @Override
+    public List<CourseInfo> getCourses() {
+        return courseRepository.findAll().stream().map(this::toCourseInfo).toList();
+    }
+
+    @Override
+    public CourseInfo getCourse(Long id) {
+        Course course = courseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Курс с id = " + id + " не найден"));
+
+        return toCourseInfo(course);
+    }
+
+    private CourseInfo toCourseInfo(Course course) {
+        return new CourseInfo(course.getId(), course.getTitle(), course.getDescription(), course.getPrice());
+    }
+}
