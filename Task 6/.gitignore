@@ -1,0 +1,12 @@
+target/
+out/
+.idea/
+*.iml
+*.ipr
+*.iws
+*.db
+*.mv.db
+*.trace.db
+*.lock.db
+*.log
+.DS_Store
