@@ -2,8 +2,12 @@ package ru.itis.course.api;
 
 public class CreateLessonInfo {
 
-    private final String title;
-    private final String videoUrl;
+    private String title;
+    private String videoUrl;
+
+    public CreateLessonInfo() {
+        // конструктор для десериализации JSON
+    }
 
     public CreateLessonInfo(String title, String videoUrl) {
         this.title = title;
@@ -14,7 +18,15 @@ public class CreateLessonInfo {
         return title;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
     public String getVideoUrl() {
         return videoUrl;
+    }
+
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
     }
 }
