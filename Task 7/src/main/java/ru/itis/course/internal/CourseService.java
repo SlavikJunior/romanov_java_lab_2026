@@ -9,6 +9,7 @@ import ru.itis.course.api.LessonInfo;
 import ru.itis.course.internal.domain.Course;
 import ru.itis.course.internal.domain.CourseRepository;
 import ru.itis.course.internal.domain.Lesson;
+import ru.itis.course.internal.exceptions.CourseNotFoundException;
 
 import java.util.Comparator;
 import java.util.List;
@@ -52,8 +53,7 @@ public class CourseService implements CourseApi {
     @Override
     @Transactional(readOnly = true)
     public CourseInfo getCourse(Long id) {
-        Course course = courseRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Курс с id = " + id + " не найден"));
+        Course course = courseRepository.findById(id).orElseThrow(CourseNotFoundException::new);
 
         return toCourseInfo(course);
     }
