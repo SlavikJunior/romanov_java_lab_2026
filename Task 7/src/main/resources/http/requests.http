@@ -1,0 +1,26 @@
+GET localhost:8080/courses
+
+###
+
+POST localhost:8080/courses
+Content-Type: application/json
+
+{
+  "title": "Java с нуля",
+  "description": "Синтаксис, ООП, коллекции",
+  "price": 25000,
+  "lessons": [
+    {
+      "title": "Введение",
+      "videoUrl": "https://course.ru/java/lesson-1"
+    },
+    {
+      "title": "Классы и объекты",
+      "videoUrl": "https://course.ru/java/lesson-2"
+    }
+  ]
+}
+
+###
+
+GET localhost:8080/courses/1

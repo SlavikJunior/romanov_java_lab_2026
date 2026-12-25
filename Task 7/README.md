@@ -52,7 +52,12 @@ src/main/resources
   и заменяет `web.xml`: регистрирует `DispatcherServlet` на `/`.
 * `CourseController` отдаёт JSON:
   * `GET /courses` — все курсы с уроками;
-  * `GET /courses/{id}` — курс по id.
+  * `POST /courses` — создать курс с уроками (`201 Created`);
+  * `GET /courses/{id}` — курс по id, для несуществующего — `404 Not Found`
+    (`CourseNotFoundException` с `@ResponseStatus`).
+* `CreateCourseInfo` и `CreateLessonInfo` имеют конструкторы без аргументов и
+  сеттеры, чтобы Jackson десериализовал JSON запроса; примеры запросов —
+  в `src/main/resources/http/requests.http`.
 * Ядро (`ApplicationConfig`) не зависит от сервлет-контейнера, поэтому `Main`
   запускает приложение как обычное консольное — без Tomcat.
 
